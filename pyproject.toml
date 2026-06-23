@@ -1,0 +1,37 @@
+[project]
+name = "mining-rag"
+version = "0.1.0"
+description = "矿业三源聚合 RAG 管线 — 新闻+政策+价格 → 向量库 → 自然语言查询"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "httpx>=0.28.0",
+    "feedparser>=6.0.11",
+    "trafilatura>=2.0.0",
+    "selectolax>=0.3.21",
+    "pydantic-settings>=2.7.0",
+    "qdrant-client>=1.13.0",
+    "sentence-transformers>=3.4.0",
+    "langdetect>=1.0.9",
+    "datasketch>=1.6.5",
+    "python-dotenv>=1.0.1",
+    "openai>=1.70.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.25.0",
+]
+
+[build-system]
+requires = ["setuptools>=75.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["config", "pipeline", "pipeline.*", "serve", "eval", "tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
